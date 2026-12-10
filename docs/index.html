@@ -438,10 +438,10 @@ return valid</code></pre>
 
                 <!-- Project 2 -->
                 <article class="project-card">
-                    <h3>Secured OPC-UA Server &amp; Client</h3>
-                    <p class="project-subtitle">Implementing a fully working OPC-UA server and independent client from scratch in Python, built through the protocol's full security model.</p>
+                    <h3>Standalone OPC UA Server &amp; Client</h3>
+                    <p class="project-subtitle">Signed and encrypted telemetry from a simulated device, with timestamps, data quality, and automatic reconnect.</p>
                     <div class="tech-tags">
-                        <span class="tag">Python</span><span class="tag">asyncua</span><span class="tag">OPC-UA</span><span class="tag">X.509 / OpenSSL</span>
+                        <span class="tag">Python</span><span class="tag">asyncua</span><span class="tag">OPC UA</span><span class="tag">X.509</span>
                     </div>
                     <div class="project-actions">
                         <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/opcua-server-demo" target="_blank" rel="noopener">
@@ -451,28 +451,36 @@ return valid</code></pre>
                     </div>
                     <div class="project-grid">
                         <div class="project-details">
-                            <p><strong>Engineering Solution:</strong> Built an asyncua-based OPC-UA server exposing a structured address space updating in real time via an async event loop. Implemented mutual X.509 certificate authentication using OpenSSL-generated certificates with Subject Alternative Name (SAN) entries matched exactly against each endpoint's application URI. Configured the <code>Basic256Sha256</code> security policy in <code>SignAndEncrypt</code> mode.</p>
-                            <p><strong>V&amp;V &amp; Impact:</strong> Verified certificate configuration by inspecting each SAN entry with OpenSSL before wiring it into the application, and validated the security handshake by deliberately testing connection failures before achieving a clean authenticated session.</p>
+                            <p><strong>System context</strong></p>
+                            <p>A local Python server simulates temperature and counter readings. An independent OPC UA client subscribes to both variables over a <code>SignAndEncrypt</code> connection.</p>
+                            <p><strong>Engineering solution</strong></p>
+                            <p>The client logs the value, timestamp, and OPC UA quality status from each notification. Automatic reconnect lets it re-establish the session after the server restarts.</p>
+                            <p><strong>Demo checks</strong></p>
+                            <ul>
+                                <li><strong>Device pause and resume.</strong> During a five-second pause, the server kept the last readings and reported them as <code>Uncertain</code>. Fresh readings restored <code>Good</code> quality on the same connection.</li>
+                                <li><strong>Server restart.</strong> Stopped and restarted the local server and verified that the same client process reconnected.</li>
+                            </ul>
                         </div>
                         <div class="project-media">
                             <div class="code-box">
-                                <span class="visual-label">Secured Server Configuration</span>
-        <pre><code>server.set_endpoint("opc.tcp://0.0.0.0:4840/freeopcua/server/")
-await server.set_application_uri("urn:opcua-demo:server")
-server.set_security_policy([
-    ua.SecurityPolicyType.Basic256Sha256_SignAndEncrypt
-])
-await server.load_certificate("server_cert.pem")
-await server.load_private_key("server_key.pem")
+                                <span class="visual-label">Subscription and update metadata</span>
+                                <pre><code>async with await client.create_subscription(500) as subscription:
+    await subscription.subscribe_data_change(temperature)
+    await subscription.subscribe_data_change(counter)
 
-idx = await server.register_namespace("http://opcua-demo.wisdom")
-myobj = await server.nodes.objects.add_object(idx, "MyObject")
-temperature = await myobj.add_variable(idx, "Temperature", 21.5)
-counter = await myobj.add_variable(idx, "Counter", 0)</code></pre>
+    async for event in subscription:
+        if isinstance(event, DataChangeEvent):
+            data_value = event.data.monitored_item.Value
+            # Log the value, timestamp, and quality.</code></pre>
                             </div>
                             <div class="image-wrapper">
-                                <img src="images/opcua_architecture.png" alt="OPC-UA Server and Client Architecture" class="project-img">
-                                <span class="image-caption">Server-Client Secure Channel Architecture</span>
+                                <div class="opcua-flow" role="group" aria-label="Local simulator supplies temperature and counter readings to the OPC UA server, which sends notifications to the standalone client">
+                                    <div class="opcua-flow-node"><strong>Device simulator</strong><span>Temperature and counter</span></div>
+                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Local readings</div>
+                                    <div class="opcua-flow-node"><strong>OPC UA server</strong><span>Value, timestamp, and quality</span></div>
+                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Signed and encrypted subscription</div>
+                                    <div class="opcua-flow-node"><strong>Standalone OPC UA client</strong><span>Console output and automatic reconnect</span></div>
+                                </div>
                             </div>
                         </div>
                     </div>

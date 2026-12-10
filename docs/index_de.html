@@ -446,10 +446,10 @@ return valid</code></pre>
 
                 <!-- Project 2 -->
                 <article class="project-card">
-                    <h3>Gesicherter OPC-UA-Server &amp; -Client</h3>
-                    <p class="project-subtitle">Implementierung eines voll funktionsfähigen OPC-UA-Servers und eines unabhängigen Clients von Grund auf in Python, aufgebaut über das vollständige Sicherheitsmodell des Protokolls.</p>
+                    <h3>Eigenständiger OPC-UA-Server und -Client</h3>
+                    <p class="project-subtitle">Signierte und verschlüsselte Telemetrie eines simulierten Geräts mit Zeitstempeln, Datenqualitätsstatus und automatischer Wiederverbindung.</p>
                     <div class="tech-tags">
-                        <span class="tag">Python</span><span class="tag">asyncua</span><span class="tag">OPC-UA</span><span class="tag">X.509 / OpenSSL</span>
+                        <span class="tag">Python</span><span class="tag">asyncua</span><span class="tag">OPC UA</span><span class="tag">X.509</span>
                     </div>
                     <div class="project-actions">
                         <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/opcua-server-demo" target="_blank" rel="noopener">
@@ -459,28 +459,36 @@ return valid</code></pre>
                     </div>
                     <div class="project-grid">
                         <div class="project-details">
-                            <p><strong>Engineering-Lösung:</strong> Baute einen auf asyncua basierenden OPC-UA-Server auf, der einen strukturierten Adressraum bereitstellt, der über eine asynchrone Ereignisschleife in Echtzeit aktualisiert wird. Implementierte gegenseitige X.509-Zertifikatsauthentifizierung unter Verwendung von OpenSSL-generierten Zertifikaten mit Subject Alternative Name (SAN)-Einträgen, die genau mit der Anwendungs-URI jedes Endpunkts übereinstimmen. Konfigurierte die Sicherheitsrichtlinie <code>Basic256Sha256</code> im Modus <code>SignAndEncrypt</code>.</p>
-                            <p><strong>V&amp;V &amp; Auswirkung:</strong> Überprüfte die Zertifikatskonfiguration durch Inspizieren jedes SAN-Eintrags mit OpenSSL, bevor er in die Anwendung eingebunden wurde, und validierte den Sicherheits-Handshake durch absichtliches Testen von Verbindungsfehlern, bevor eine saubere authentifizierte Sitzung erreicht wurde.</p>
+                            <p><strong>Systemkontext</strong></p>
+                            <p>Ein lokaler Python-Server simuliert Temperaturmesswerte und einen Zählerstand. Ein eigenständiger OPC-UA-Client abonniert beide Variablen über eine Verbindung im Modus <code>SignAndEncrypt</code>.</p>
+                            <p><strong>Engineering-Lösung</strong></p>
+                            <p>Der Client protokolliert für jede Benachrichtigung den Wert, den Zeitstempel und den OPC-UA-Qualitätsstatus. Nach einem Serverneustart kann er die Sitzung automatisch neu aufbauen.</p>
+                            <p><strong>Überprüfung in der Demo</strong></p>
+                            <ul>
+                                <li><strong>Gerätepause und Wiederaufnahme.</strong> Während einer fünfsekündigen Pause behielt der Server die letzten Werte bei und meldete sie mit dem Status <code>Uncertain</code>. Sobald neue Werte eintrafen, wechselte der Qualitätsstatus bei bestehender Verbindung zurück auf <code>Good</code>.</li>
+                                <li><strong>Serverneustart.</strong> Ich stoppte den lokalen Server, startete ihn neu und prüfte, dass sich derselbe Clientprozess erneut verband.</li>
+                            </ul>
                         </div>
                         <div class="project-media">
                             <div class="code-box">
-                                <span class="visual-label">Gesicherte Server-Konfiguration</span>
-                <pre><code>server.set_endpoint("opc.tcp://0.0.0.0:4840/freeopcua/server/")
-await server.set_application_uri("urn:opcua-demo:server")
-server.set_security_policy([
-    ua.SecurityPolicyType.Basic256Sha256_SignAndEncrypt
-])
-await server.load_certificate("server_cert.pem")
-await server.load_private_key("server_key.pem")
+                                <span class="visual-label">Abonnement und Metadaten der Updates</span>
+                                <pre><code>async with await client.create_subscription(500) as subscription:
+    await subscription.subscribe_data_change(temperature)
+    await subscription.subscribe_data_change(counter)
 
-idx = await server.register_namespace("http://opcua-demo.wisdom")
-myobj = await server.nodes.objects.add_object(idx, "MyObject")
-temperature = await myobj.add_variable(idx, "Temperature", 21.5)
-counter = await myobj.add_variable(idx, "Counter", 0)</code></pre>
+    async for event in subscription:
+        if isinstance(event, DataChangeEvent):
+            data_value = event.data.monitored_item.Value
+            # Wert, Zeitstempel und Datenqualität protokollieren.</code></pre>
                             </div>
                             <div class="image-wrapper">
-                                <img src="images/opcua_architecture.png" alt="OPC-UA Server and Client Architecture" class="project-img">
-                                <span class="image-caption">Server-Client-Secure-Channel-Architektur</span>
+                                <div class="opcua-flow" role="group" aria-label="Der Gerätesimulator liefert Temperatur und Zählerstand an den OPC-UA-Server, der Benachrichtigungen an den eigenständigen Client sendet">
+                                    <div class="opcua-flow-node"><strong>Gerätesimulator</strong><span>Temperatur und Zählerstand</span></div>
+                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Lokale Mess- und Zählerwerte</div>
+                                    <div class="opcua-flow-node"><strong>OPC-UA-Server</strong><span>Wert, Zeitstempel und Datenqualität</span></div>
+                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Signiertes und verschlüsseltes Abonnement</div>
+                                    <div class="opcua-flow-node"><strong>Eigenständiger OPC-UA-Client</strong><span>Konsolenausgabe und automatische Wiederverbindung</span></div>
+                                </div>
                             </div>
                         </div>
                     </div>
