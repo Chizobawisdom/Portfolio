@@ -7,7 +7,7 @@ from asyncua import Server
 async def main():
     server = Server()
     await server.init()
-    server.set_endpoint("opc.tcp://0.0.0.0:4840/freeopcua/server/")
+    server.set_endpoint("opc.tcp://localhost:4840/freeopcua/server/")
     await server.set_application_uri("urn:opcua-demo:server")
 
     server.set_security_policy([
