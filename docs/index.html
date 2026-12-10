@@ -311,6 +311,65 @@
                 1. AUTOMATION & TOOLING
                 ========================================== -->
             <div class="projects-container active" data-category="automation">
+                <!-- Project: PLC-to-Dashboard OEE Monitor -->
+                <article class="project-card">
+                    <h3>PLC-to-Dashboard OEE Monitor</h3>
+                    <p class="project-subtitle">End-to-end IT/OT integration stack bridging real-time industrial PLC logic and analytics via Modbus TCP.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Plotly Dash</span><span class="tag">OpenPLC</span><span class="tag">Modbus TCP</span>
+                    </div>
+                    <div class="project-actions">
+                        <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/plc-cloud-oee-monitor" target="_blank" rel="noopener">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            View repository
+                        </a>
+                    </div>
+                    <div class="model-screenshot-container">
+                        <video width="100%" height="auto" controls muted loop playsinline>
+                            <source src="https://github.com/Chizobawisdom/Portfolio/raw/refs/heads/main/Utility_and_Automation/plc-cloud-oee-monitor/files/dashboard_preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-grid">
+                        <div class="project-details">
+                            <p><strong>System Context:</strong> Models a simulated production line controlled by IEC 61131-3 ladder logic executed in a containerized OpenPLC Runtime, streamed via Modbus TCP into a decoupled Python data pipeline, and visualized as a live OEE dashboard.
+                            <br><br><strong>Data flow</strong><br>Simulated sensors → OpenPLC ladder logic → Modbus TCP → Python collector → SQLite → Plotly Dash</p>
+                            <p><strong>Troubleshooting</strong></p>
+                            <ul>
+                                <li><strong>Missed sensor pulses.</strong> I used OpenPLC scan statistics to trace missed simulated inputs to task overruns, then changed the configured task period from 20 ms to 100 ms.</li>
+                                <li><strong>Part counts drifted after a restart.</strong> I gated the good-part and reject counters on the same machine-running condition as the cycle counter.</li>
+                                <li><strong>Old records distorted the OEE performance metric.</strong> I traced the low reading to idle records from a previous run and cleared the database manually between tests.</li>
+                            </ul>
+                            <p><strong>Engineering Solution:</strong></p>
+                            <ul>
+                                <li>Programmed complete ladder diagram logic in OpenPLC Editor v4 incorporating start/stop seal-in circuits and interlocked counters.</li>
+                                <li>Built a Python simulation script to drive virtual sensors via writable Modbus TCP coils.</li>
+                                <li>Engineered a read-only polling service to log timestamped operational data directly into SQLite.</li>
+                                <li>Developed off-PLC Python calculation modules to compute Availability, Performance, and Quality KPIs rendered in Plotly Dash.</li>
+                            </ul>
+                        </div>
+                        <div class="project-media">
+                            <div class="code-box">
+                                <span class="visual-label">OEE Calculate Core</span>
+                                <pre><code>final = readings[-1]
+cycle_count = final["cycle_count"]
+good_count = final["good_count"]
+
+availability = (run_time / total_elapsed) if total_elapsed > 0 else 0.0
+ideal_cycles_possible = (run_time / ideal_cycle_time_seconds) if run_time > 0 else 0.0
+performance = (cycle_count / ideal_cycles_possible) if ideal_cycles_possible > 0 else 0.0
+quality = (good_count / cycle_count) if cycle_count > 0 else 0.0
+
+oee = availability * performance * quality</code></pre>
+                            </div>
+                            <div class="image-wrapper">
+                                <img src="images/architecture.png" alt="PLC to OEE Architecture" class="project-img">
+                                <span class="image-caption">PLC to OEE Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
                 <!-- Project: Industrial Data Engine -->
                 <article class="project-card">
                     <h3>Industrial Data Engine (Simulation to Streaming Analytics)</h3>
@@ -372,59 +431,6 @@ return valid</code></pre>
                                 <!-- Replace with a screenshot of your architecture diagram -->
                                 <img src="images/data-pipeline-architecture.png" alt="Kafka to Grafana Architecture" class="project-img">
                                 <span class="image-caption">Medallion Architecture (Kafka to Grafana)</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <h3>PLC-to-Dashboard OEE Monitor</h3>
-                    <p class="project-subtitle">End-to-end IT/OT integration stack bridging real-time industrial PLC logic and analytics via Modbus TCP.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Plotly Dash</span><span class="tag">OpenPLC</span><span class="tag">Modbus TCP</span>
-                    </div>
-                    <div class="project-actions">
-                        <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/plc-cloud-oee-monitor" target="_blank" rel="noopener">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                            View repository
-                        </a>
-                    </div>
-                    <div class="model-screenshot-container">
-                        <video width="100%" height="auto" controls muted loop playsinline>
-                            <source src="https://github.com/Chizobawisdom/Portfolio/raw/refs/heads/main/Utility_and_Automation/plc-cloud-oee-monitor/files/dashboard_preview.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="project-grid">
-                        <div class="project-details">
-                            <p><strong>System Context:</strong> Models a simulated production line controlled by IEC 61131-3 ladder logic executed in a containerized OpenPLC Runtime, streamed via Modbus TCP into a decoupled Python data pipeline, and visualized as a live OEE dashboard.
-                            <br><br><strong>Data flow</strong><br>Simulated sensors → OpenPLC ladder logic → Modbus TCP → Python collector → SQLite → Plotly Dash</p>
-                            <p><strong>Engineering Solution:</strong></p>
-                            <ul>
-                                <li>Programmed complete ladder diagram logic in OpenPLC Editor v4 incorporating start/stop seal-in circuits and interlocked counters.</li>
-                                <li>Built a Python simulation script to drive virtual sensors via writable Modbus TCP coils.</li>
-                                <li>Engineered a read-only polling service to log timestamped operational data directly into SQLite.</li>
-                                <li>Developed off-PLC Python calculation modules to compute Availability, Performance, and Quality KPIs rendered in Plotly Dash.</li>
-                            </ul>
-                        </div>
-                        <div class="project-media">
-                            <div class="code-box">
-                                <span class="visual-label">OEE Calculate Core</span>
-                                <pre><code>final = readings[-1]
-cycle_count = final["cycle_count"]
-good_count = final["good_count"]
-
-availability = (run_time / total_elapsed) if total_elapsed > 0 else 0.0
-ideal_cycles_possible = (run_time / ideal_cycle_time_seconds) if run_time > 0 else 0.0
-performance = (cycle_count / ideal_cycles_possible) if ideal_cycles_possible > 0 else 0.0
-quality = (good_count / cycle_count) if cycle_count > 0 else 0.0
-
-oee = availability * performance * quality</code></pre>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="images/architecture.png" alt="PLC to OEE Architecture" class="project-img">
-                                <span class="image-caption">PLC to OEE Architecture</span>
                             </div>
                         </div>
                     </div>

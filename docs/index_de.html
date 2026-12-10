@@ -319,6 +319,65 @@
                 1. AUTOMATION & TOOLING
                 ========================================== -->
             <div class="projects-container active" data-category="automation">
+                <!-- Project: PLC-to-Dashboard OEE Monitor -->
+                <article class="project-card">
+                    <h3>Industrieller SPS-zu-OEE-Monitor</h3>
+                    <p class="project-subtitle">End-to-End IT/OT-Integrationsstack, der Echtzeit-Industrie-SPS-Logik und Analytik über Modbus TCP verbindet.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Plotly Dash</span><span class="tag">OpenPLC</span><span class="tag">Modbus TCP</span>
+                    </div>
+                    <div class="project-actions">
+                        <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/plc-cloud-oee-monitor" target="_blank" rel="noopener">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            Repository ansehen
+                        </a>
+                    </div>
+                    <div class="model-screenshot-container">
+                        <video width="100%" height="auto" controls muted loop playsinline>
+                            <source src="https://github.com/Chizobawisdom/Portfolio/raw/refs/heads/main/Utility_and_Automation/plc-cloud-oee-monitor/files/dashboard_preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-grid">
+                        <div class="project-details">
+                            <p><strong>Systemkontext:</strong> Modelliert eine simulierte Produktionslinie, die durch IEC 61131-3-Kontaktplanlogik gesteuert wird, die in einer containerisierten OpenPLC-Runtime ausgeführt, über Modbus TCP in eine entkoppelte Python-Datenpipeline gestreamt und als Live-OEE-Dashboard visualisiert wird.
+                            <br><br><strong>Datenfluss</strong><br>Simulierte Sensoren → OpenPLC-Leiterlogik → Modbus TCP → Python-Sammler → SQLite → Plotly Dash</p>
+                            <p><strong>Fehleranalyse</strong></p>
+                            <ul>
+                                <li><strong>Verpasste Sensorimpulse.</strong> Mithilfe der OpenPLC-Zyklusstatistik führte ich verpasste simulierte Eingangssignale auf Überschreitungen der eingestellten Zykluszeit zurück. Daraufhin stellte ich die Task-Zykluszeit von 20 ms auf 100 ms um.</li>
+                                <li><strong>Abweichende Teilezähler nach einem Neustart.</strong> Ich gab die Gutteil- und Ausschusszähler wie den Zykluszähler nur bei laufender Maschine frei.</li>
+                                <li><strong>Alte Daten verfälschten den OEE-Leistungsgrad.</strong> Ich führte den niedrigen Wert auf Leerlaufdaten aus einem früheren Testlauf zurück und leerte die Datenbank zwischen den Tests manuell.</li>
+                            </ul>
+                            <p><strong>Engineering-Lösung:</strong></p>
+                            <ul>
+                                <li>Programmierte vollständige Kontaktplanlogik im OpenPLC Editor v4, einschließlich Start/Stopp-Selbsthalteschaltungen und verriegelter Zähler.</li>
+                                <li>Erstellte ein Python-Simulationsskript zur Ansteuerung virtueller Sensoren über beschreibbare Modbus-TCP-Coils.</li>
+                                <li>Entwickelte einen schreibgeschützten Polling-Dienst, um zeitgestempelte Betriebsdaten direkt in SQLite zu protokollieren.</li>
+                                <li>Entwickelte Off-PLC-Python-Berechnungsmodule zur Berechnung von Verfügbarkeits-, Leistungs- und Qualitäts-KPIs, die in Plotly Dash gerendert werden.</li>
+                            </ul>
+                        </div>
+                        <div class="project-media">
+                            <div class="code-box">
+                                <span class="visual-label">OEE-Berechnungskern</span>
+                <pre><code>final = readings[-1]
+cycle_count = final["cycle_count"]
+good_count = final["good_count"]
+
+availability = (run_time / total_elapsed) if total_elapsed > 0 else 0.0
+ideal_cycles_possible = (run_time / ideal_cycle_time_seconds) if run_time > 0 else 0.0
+performance = (cycle_count / ideal_cycles_possible) if ideal_cycles_possible > 0 else 0.0
+quality = (good_count / cycle_count) if cycle_count > 0 else 0.0
+
+oee = availability * performance * quality</code></pre>
+                            </div>
+                            <div class="image-wrapper">
+                                <img src="images/architecture.png" alt="PLC to OEE Architecture" class="project-img">
+                                <span class="image-caption">SPS-zu-OEE-Architektur</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
                 <!-- Project: Industrial Data Engine -->
                 <article class="project-card">
                     <h3>Industrial Data Engine (Simulation bis Streaming-Analytics)</h3>
@@ -380,59 +439,6 @@ return valid</code></pre>
                                 <!-- Replace with a screenshot of your architecture diagram -->
                                 <img src="images/data-pipeline-architecture.png" alt="Kafka zu Grafana Architektur" class="project-img">
                                 <span class="image-caption">Medallion-Architektur (Kafka zu Grafana)</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <h3>Industrieller SPS-zu-OEE-Monitor</h3>
-                    <p class="project-subtitle">End-to-End IT/OT-Integrationsstack, der Echtzeit-Industrie-SPS-Logik und Analytik über Modbus TCP verbindet.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Plotly Dash</span><span class="tag">OpenPLC</span><span class="tag">Modbus TCP</span>
-                    </div>
-                    <div class="project-actions">
-                        <a class="btn-repo" href="https://github.com/Chizobawisdom/Portfolio/tree/main/Utility_and_Automation/plc-cloud-oee-monitor" target="_blank" rel="noopener">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                            Repository ansehen
-                        </a>
-                    </div>
-                    <div class="model-screenshot-container">
-                        <video width="100%" height="auto" controls muted loop playsinline>
-                            <source src="https://github.com/Chizobawisdom/Portfolio/raw/refs/heads/main/Utility_and_Automation/plc-cloud-oee-monitor/files/dashboard_preview.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="project-grid">
-                        <div class="project-details">
-                            <p><strong>Systemkontext:</strong> Modelliert eine simulierte Produktionslinie, die durch IEC 61131-3-Kontaktplanlogik gesteuert wird, die in einer containerisierten OpenPLC-Runtime ausgeführt, über Modbus TCP in eine entkoppelte Python-Datenpipeline gestreamt und als Live-OEE-Dashboard visualisiert wird.
-                            <br><br><strong>Datenfluss</strong><br>Simulierte Sensoren → OpenPLC-Leiterlogik → Modbus TCP → Python-Sammler → SQLite → Plotly Dash</p>
-                            <p><strong>Engineering-Lösung:</strong></p>
-                            <ul>
-                                <li>Programmierte vollständige Kontaktplanlogik im OpenPLC Editor v4, einschließlich Start/Stopp-Selbsthalteschaltungen und verriegelter Zähler.</li>
-                                <li>Erstellte ein Python-Simulationsskript zur Ansteuerung virtueller Sensoren über beschreibbare Modbus-TCP-Coils.</li>
-                                <li>Entwickelte einen schreibgeschützten Polling-Dienst, um zeitgestempelte Betriebsdaten direkt in SQLite zu protokollieren.</li>
-                                <li>Entwickelte Off-PLC-Python-Berechnungsmodule zur Berechnung von Verfügbarkeits-, Leistungs- und Qualitäts-KPIs, die in Plotly Dash gerendert werden.</li>
-                            </ul>
-                        </div>
-                        <div class="project-media">
-                            <div class="code-box">
-                                <span class="visual-label">OEE-Berechnungskern</span>
-                <pre><code>final = readings[-1]
-cycle_count = final["cycle_count"]
-good_count = final["good_count"]
-
-availability = (run_time / total_elapsed) if total_elapsed > 0 else 0.0
-ideal_cycles_possible = (run_time / ideal_cycle_time_seconds) if run_time > 0 else 0.0
-performance = (cycle_count / ideal_cycles_possible) if ideal_cycles_possible > 0 else 0.0
-quality = (good_count / cycle_count) if cycle_count > 0 else 0.0
-
-oee = availability * performance * quality</code></pre>
-                            </div>
-                            <div class="image-wrapper">
-                                <img src="images/architecture.png" alt="PLC to OEE Architecture" class="project-img">
-                                <span class="image-caption">SPS-zu-OEE-Architektur</span>
                             </div>
                         </div>
                     </div>
