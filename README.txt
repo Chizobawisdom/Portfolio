@@ -1,11 +1,8 @@
 Wisdom Favour Chizoba
 
-Manufacturing Systems Engineer 
-Applied AI | Digital Manufacturing | Industry 4.0
+Manufacturing Systems Engineer
+IT/OT Integration · Digital Manufacturing · Applied AI · Industry 4.0
 
-Welcome to my engineering projects portfolio website working folder. My projects are classified under Digital Manufacturing, Industrial AI, Simulation, Quality Engineering, and Machine Vision.
-My work combines Industrial Engineering fundamentals with Applied AI to build intelligent, data‑driven systems for production environments.
+This repository contains some projects of my engineering portfolio. I combine industrial engineering and applied AI to turn shop-floor data into tools for production monitoring, quality control, and process improvement.
 
-This portfolio showcases progress across digital twins, SPC, industrial machine learning, optimisation, vision systems, automation, and more.
-
-
+My projects include PLC-to-dashboard monitoring, digital twins and simulation, statistical process control, production optimisation, industrial machine learning, and machine vision.
