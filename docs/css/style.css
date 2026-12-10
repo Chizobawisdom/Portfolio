@@ -705,44 +705,6 @@ section[id] {
   border-top: 1px solid #2d2d35;
 }
 
-.opcua-flow {
-  display: grid;
-  gap: 5px;
-  padding: 13px;
-  background: #101318;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.opcua-flow-node {
-  display: grid;
-  gap: 2px;
-  padding: 8px 10px;
-  border-left: 2px solid #9cdcfe;
-  background: #1b222c;
-}
-
-.opcua-flow-node strong {
-  color: var(--text-main);
-  font-size: 0.875rem;
-}
-
-.opcua-flow-node span,
-.opcua-flow-link {
-  color: #b6c0cd;
-  font-size: 0.75rem;
-}
-
-.opcua-flow-link {
-  padding-left: 10px;
-}
-
-.opcua-flow-link span {
-  display: inline-block;
-  margin-right: 5px;
-  color: #9cdcfe;
-}
-
 .project-details,
 .project-media {
   min-width: 0;           /* let grid items shrink below content's natural width */

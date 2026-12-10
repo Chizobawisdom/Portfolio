@@ -474,13 +474,8 @@ return valid</code></pre>
             # Log the value, timestamp, and quality.</code></pre>
                             </div>
                             <div class="image-wrapper">
-                                <div class="opcua-flow" role="group" aria-label="Local simulator supplies temperature and counter readings to the OPC UA server, which sends notifications to the standalone client">
-                                    <div class="opcua-flow-node"><strong>Device simulator</strong><span>Temperature and counter</span></div>
-                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Local readings</div>
-                                    <div class="opcua-flow-node"><strong>OPC UA server</strong><span>Value, timestamp, and quality</span></div>
-                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Signed and encrypted subscription</div>
-                                    <div class="opcua-flow-node"><strong>Standalone OPC UA client</strong><span>Console output and automatic reconnect</span></div>
-                                </div>
+                                <img src="images/opcua_architecture.png" alt="Original OPC UA server and client diagram with a polling client" class="project-img">
+                                <span class="image-caption">Original server and client design with polling</span>
                             </div>
                         </div>
                     </div>

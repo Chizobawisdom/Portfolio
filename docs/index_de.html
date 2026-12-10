@@ -482,13 +482,8 @@ return valid</code></pre>
             # Wert, Zeitstempel und Datenqualität protokollieren.</code></pre>
                             </div>
                             <div class="image-wrapper">
-                                <div class="opcua-flow" role="group" aria-label="Der Gerätesimulator liefert Temperatur und Zählerstand an den OPC-UA-Server, der Benachrichtigungen an den eigenständigen Client sendet">
-                                    <div class="opcua-flow-node"><strong>Gerätesimulator</strong><span>Temperatur und Zählerstand</span></div>
-                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Lokale Mess- und Zählerwerte</div>
-                                    <div class="opcua-flow-node"><strong>OPC-UA-Server</strong><span>Wert, Zeitstempel und Datenqualität</span></div>
-                                    <div class="opcua-flow-link"><span aria-hidden="true">↓</span> Signiertes und verschlüsseltes Abonnement</div>
-                                    <div class="opcua-flow-node"><strong>Eigenständiger OPC-UA-Client</strong><span>Konsolenausgabe und automatische Wiederverbindung</span></div>
-                                </div>
+                                <img src="images/opcua_architecture.png" alt="Ursprüngliches Diagramm des OPC-UA-Servers und -Clients mit zyklischer Abfrage" class="project-img">
+                                <span class="image-caption">Ursprüngliche Architektur mit zyklischer Abfrage</span>
                             </div>
                         </div>
                     </div>
